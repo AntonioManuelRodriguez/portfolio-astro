@@ -1,0 +1,34 @@
+---
+const items: [string, number][] = [['Portátil HP', 12], ['Ratón inalámbrico', 40], ['Monitor 24"', 7], ['Teclado mecánico', 18]];
+const modes = [['desktop', 'Escritorio'], ['mobile', 'Móvil'], ['terminal', 'Terminal']];
+const term = ['$ java Inventario', '=== INVENTARIO ===', ...items.map(([n, s], i) => `${i + 1}) ${n.padEnd(19, '.')} ${String(s).padStart(2)}${s < 10 ? '  <- poco stock' : ''}`), '', '> _'].join('\n');
+---
+<div class="demo" data-mode="desktop">
+  <div class="stage">
+    <div class="device" aria-hidden="true">
+      <div class="p p-desktop">
+        <div class="bar"><i></i><i></i><i></i><span>Inventario</span></div>
+        <table>{items.map(([n, s]) => <tr class={s < 10 ? 'low' : ''}><td>{n}</td><td><span class="meter" style={`--w:${Math.min(s, 40) * 2.5}%`}></span></td><td>{s}</td></tr>)}</table>
+      </div>
+      <div class="p p-mobile">
+        <h3>Inventario</h3>
+        {items.map(([n, s]) => <div class={`row ${s < 10 ? 'low' : ''}`}><span>{n}</span><b>{s}</b></div>)}
+      </div>
+      <pre class="p p-terminal">{term}</pre>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Formato de la app">
+    {modes.map(([k, l], i) => <button role="tab" data-m={k} aria-selected={i === 0}>{l}</button>)}
+  </div>
+  <p class="cap">La misma app de inventario en tres formatos, con datos de ejemplo.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.demo').forEach((d) => {
+    const tabs = [...d.querySelectorAll<HTMLElement>('[role=tab]')];
+    const set = (k: string) => { d.dataset.mode = k; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.m === k))); };
+    let i = 0;
+    const stop = () => clearInterval(id);
+    const id = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : setInterval(() => { i++; if (i >= tabs.length) { stop(); set('desktop'); return; } set(tabs[i].dataset.m!); }, 3000);
+    tabs.forEach((t) => t.addEventListener('click', () => { stop(); set(t.dataset.m!); }));
+  });
+</script>

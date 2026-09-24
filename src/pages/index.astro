@@ -1,0 +1,124 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+import PlatformDemo from '../components/PlatformDemo.astro';
+
+// Edita aquí tus datos
+const EMAIL = 'tu-correo@ejemplo.com'; // <- pon tu email: el formulario abre tu cliente de correo hacia esta dirección
+const GITHUB = 'https://github.com/kxlx54esp-arch';
+const LINKEDIN = ''; // <- pega tu URL de LinkedIn (si está vacío, no se muestra)
+const stack = [
+  ['Java', 'Aplicaciones de escritorio con interfaz Swing y bases de datos MySQL.'],
+  ['Python', 'Scripts para procesar datos y sacar gráficas con Pandas y Matplotlib.'],
+  ['HTML5', 'Páginas web con una estructura clara y semántica.'],
+  ['CSS3', 'Estilos y diseños que se adaptan a cualquier pantalla.'],
+];
+const projects = [
+  { cover: 'Java', alt: false, tag: 'Aplicación de escritorio', title: 'Sistema de gestión DAM', text: 'Plataforma de control de inventario hecha con Java y persistencia de datos.', tools: ['Java', 'MySQL', 'Swing'] },
+  { cover: 'Py', alt: true, tag: 'Automatización', title: 'Analizador de datos', text: 'Scripts en Python para procesar y visualizar métricas de rendimiento.', tools: ['Python', 'Pandas', 'Matplotlib'] },
+];
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Antonio Manuel Rodríguez | Portfolio</title>
+  <meta name="description" content="Portfolio de Antonio Manuel Rodríguez, estudiante de Desarrollo de Aplicaciones Multiplataforma." />
+  <meta name="theme-color" content="#2340F5" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#inicio">AM<b>RP</b></a>
+      <nav aria-label="Principal">
+        <a href="#sobre-mi">Perfil</a><a href="#stack">Stack</a><a href="#proyectos">Proyectos</a>
+        <a class="cta" href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="inicio" style="padding:0">
+      <div class="wrap hero" style="max-width:1180px;margin:0 auto">
+        <div>
+          <h1><span class="l"><span>Antonio Manuel</span></span><span class="l"><span>Rodríguez P.</span></span></h1>
+          <p class="lede">Estudiante de DAM con ganas de aprender y de meterme en proyectos reales. Desarrollo webs y aplicaciones con Java, Python, HTML y CSS.</p>
+          <div class="btns"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn ghost" href="#stack">Ver tecnologías</a></div>
+        </div>
+        <PlatformDemo />
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <div class="wrap two">
+        <h2>Sobre mí</h2>
+        <div>
+          <p class="big">Tengo 18 años y me apasiona la tecnología. Combino lo que aprendo en clase con mucho aprendizaje por mi cuenta para desarrollar software cada día mejor.</p>
+          <ul class="path">
+            <li><span>Ahora</span><div><b>IES Delgado Hernández</b><small>Desarrollo de Aplicaciones Multiplataforma</small></div></li>
+            <li><span>Antes</span><div><b>IES Torre del Rey</b><small>Sistemas microinformáticos, mi base sólida</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <h2>Con qué trabajo</h2>
+        <ul class="stack">{stack.map(([n, d]) => <li><strong>{n}</strong><p>{d}</p></li>)}</ul>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="wrap">
+        <h2>Proyectos</h2>
+        {projects.map((p) => (
+          <article class="proj">
+            <div class={`cover ${p.alt ? 'alt' : ''}`} aria-hidden="true">{p.cover}</div>
+            <div>
+              <span class="tag">{p.tag}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <ul class="tools">{p.tools.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+        <a class="more" href={GITHUB} target="_blank" rel="noopener">Más proyectos en mi GitHub</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="wrap">
+        <h2>Hablemos</h2>
+        <form id="form" data-email={EMAIL}>
+          <label>Nombre<input name="nombre" placeholder="Tu nombre" required autocomplete="name" /></label>
+          <label>Correo electrónico<input type="email" name="email" placeholder="tu@email.com" required autocomplete="email" /></label>
+          <label>Mensaje<textarea name="mensaje" rows="5" placeholder="Cuéntame sobre tu proyecto" required></textarea></label>
+          <button class="btn" type="submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; {new Date().getFullYear()} Antonio Manuel Rodríguez P.</p>
+      <nav aria-label="Redes"><a href={GITHUB} target="_blank" rel="noopener">GitHub</a>{LINKEDIN && <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a>}</nav>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('form') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const subject = encodeURIComponent(`Mensaje desde tu portfolio: ${f.get('nombre')}`);
+      const body = encodeURIComponent(`${f.get('mensaje')}\n\n${f.get('nombre')} (${f.get('email')})`);
+      location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
